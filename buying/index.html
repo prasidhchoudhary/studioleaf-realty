@@ -561,12 +561,15 @@ render();
    if(k>1.01)o=0;c.style.opacity=o;c.classList.toggle('show',o>.5)})};
  const measure=()=>{const hh=hdr?Math.round(hdr.getBoundingClientRect().height):64;document.documentElement.style.setProperty('--hh',hh+'px');
    const r=box.getBoundingClientRect();a=r.width/Math.max(1,r.height);stops=a<1?TALL:WIDE};
- const onScroll=()=>{const r=track.getBoundingClientRect(),hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||64,
-   tot=track.offsetHeight-frame.offsetHeight;p=tot>0?Math.min(1,Math.max(0,(hh-r.top)/tot)):0;
-   if(k>1.01)k=1;B=view();draw();showCaps()};
- measure();onScroll();
+ let target=0,raf=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const readP=()=>{const r=track.getBoundingClientRect(),hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||64,
+   tot=track.offsetHeight-frame.offsetHeight;return tot>0?Math.min(1,Math.max(0,(hh-r.top)/tot)):0};
+ const render=()=>{B=view();draw();showCaps()};
+ const tick=()=>{const d=target-p;p=Math.abs(d)<.0004||reduce?target:p+d*.16;render();raf=Math.abs(target-p)>0?requestAnimationFrame(tick):0};
+ const onScroll=()=>{target=readP();if(k>1.01)k=1;if(!raf)raf=requestAnimationFrame(tick)};
+ measure();p=target=readP();render();
  addEventListener('scroll',onScroll,{passive:true});
- new ResizeObserver(()=>{measure();onScroll()}).observe(box);
+ new ResizeObserver(()=>{measure();p=target=readP();render()}).observe(box);
  caps[0].querySelector('.gm-next')?.addEventListener('click',e=>{e.preventDefault();const tot=track.offsetHeight-frame.offsetHeight;
    scrollTo({top:scrollY+track.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||64)+tot/(stops.length-1),behavior:'smooth'})});
  const toMap=(x,y)=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(x,y).matrixTransform(m);return[q.x,q.y]};
