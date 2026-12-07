@@ -252,15 +252,15 @@ def fit(p):
 PAGES = {
     'home': {
         'path': 'index.html',
-        'sections': ['leafhero', 'top', 'about', 'plots', 'contact'],
-        'nav': [('#plots', 'Plots'), ('#architect', 'The architect'), ('/buying/', 'Buying in Goa'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
+        'sections': ['symbols', 'leafhero', 'top', 'lay', 'about', 'plots', 'contact'],
+        'nav': [('#lay', 'The south'), ('#plots', 'Plots'), ('#architect', 'The architect'), ('/buying/', 'Buying in Goa'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
         'title': 'South Goa Plots',
         'url': '/',
     },
     'buying': {
         'path': 'buying/index.html',
-        'sections': ['symbols', 'bhead', 'lay', 'value', 'prices', 'compare', 'visit', 'before', 'contact'],
-        'nav': [('/#plots', 'All plots'), ('#lay', 'The south'), ('#prices', 'Prices'), ('#before', 'Before you buy'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
+        'sections': ['bhead', 'value', 'prices', 'compare', 'visit', 'before', 'contact'],
+        'nav': [('/#plots', 'All plots'), ('/#lay', 'The south'), ('#prices', 'Prices'), ('#before', 'Before you buy'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
         'title': 'Buying land in South Goa | Studio LEAF Realty',
         'url': '/buying/',
     },
