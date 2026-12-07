@@ -252,7 +252,7 @@ def fit(p):
 PAGES = {
     'home': {
         'path': 'index.html',
-        'sections': ['symbols', 'leafhero', 'top', 'lay', 'about', 'plots', 'contact'],
+        'sections': ['symbols', 'top', 'lay', 'about', 'plots', 'contact'],
         'nav': [('#lay', 'The south'), ('#plots', 'Plots'), ('#architect', 'The architect'), ('/buying/', 'Buying in Goa'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
         'title': 'South Goa Plots',
         'url': '/',

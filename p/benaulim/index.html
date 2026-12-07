@@ -152,6 +152,30 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 .secdlg-body{overflow-x:auto;padding:16px}
 .secdlg-body svg{display:block;width:100%;min-width:900px;height:auto}
 @media(max-width:900px){.secbtn[data-side=l]{left:6px}.secbtn[data-side=r]{right:6px}}
+
+.goamap{border-bottom:1px solid var(--line);background:#fff}
+.gm-frame{position:relative}
+.gm-map.map{aspect-ratio:2400/1882;border:0;border-bottom:1px solid var(--ink);--paper:#FFFFFF;--sea:#D0E4E7}
+.gm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gm-leaf{--m:1.35}.gm-leaf .la-outline path{stroke-width:3.6}.gm-leaf .la-roads{stroke-width:2}
+.gm-title,.gm-intro{position:absolute;left:max(4vw,16px);background:rgba(255,255,255,.93);border:1px solid var(--ink)}
+.gm-title{top:5%;max-width:min(24vw,360px);padding:18px 22px 20px}
+.gm-title .lh-big{font-size:clamp(24px,2.3vw,36px)}
+.gm-intro{top:49%;max-width:min(34vw,500px);padding:24px 28px 26px}
+.gm-intro h1{font-size:clamp(32px,3.4vw,54px);line-height:1.02}
+.gm-intro .lede{margin:14px 0 10px;font-size:17px}.gm-intro p{font-size:15px}
+.gm-under{padding-top:0}
+.goamap .mapbar{border-top:0}
+.goamap .zoomui{top:16px;right:16px}
+.gm-frame:has(.zoomed) .gm-title,.gm-frame:has(.zoomed) .gm-intro{opacity:0;pointer-events:none}
+.gm-title,.gm-intro{transition:opacity .3s}
+.leafhero.on .gm-title{animation:lafade 1.2s ease-out .4s both}
+@media(max-width:900px){
+ .gm-map.map{aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:460px;max-height:920px}
+ .gm-title,.gm-intro{position:static;max-width:none;border:0;background:none;padding:18px max(5vw,16px) 6px}
+ .gm-leaf{--m:1.7}
+ .gm-sea{display:none}
+}
 .mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
 .mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .mkey li{display:flex;align-items:center;gap:7px}.mkey .sw{width:16px;height:12px;margin:0}
