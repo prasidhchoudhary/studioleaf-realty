@@ -181,6 +181,7 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
  .gm-leaf{--m:1.7}
  .gm-sea{display:none}
 }
+@media(max-width:600px){.gm-map.map{aspect-ratio:1030/1882;height:auto;min-height:0;max-height:none}}
 .mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
 .mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .mkey li{display:flex;align-items:center;gap:7px}.mkey .sw{width:16px;height:12px;margin:0}
@@ -537,7 +538,7 @@ render();
 {const box=document.querySelector('.gm-map');if(box){const svg=document.getElementById('mapsvg'),W=2400,H=1882,MAX=5,reset=box.querySelector('[data-z=reset]');
  let B={x:0,y:0,w:W,h:H},k=1,cx=W/2,cy=H/2;
  const base=()=>{const r=box.getBoundingClientRect(),a=r.width/Math.max(1,r.height);let w=W,h=W/a;if(h>H){h=H;w=H*a}
-   const mob=innerWidth<=900,c=mob?1480:W/2;B={w,h,x:Math.min(W-w,Math.max(0,c-w/2)),y:mob?0:(H-h)/2}};
+   const mob=innerWidth<=900,c=mob?1435:W/2;B={w,h,x:Math.min(W-w,Math.max(0,c-w/2)),y:mob?0:(H-h)/2}};
  const clamp=()=>{k=Math.min(MAX,Math.max(1,k));const w=B.w/k,h=B.h/k;cx=Math.min(W-w/2,Math.max(w/2,cx));cy=Math.min(H-h/2,Math.max(h/2,cy))};
  const draw=()=>{clamp();const w=B.w/k,h=B.h/k;svg.setAttribute('viewBox',`${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);box.classList.toggle('zoomed',k>1.01);reset.hidden=k<=1.01};
  const home=()=>{base();k=1;cx=B.x+B.w/2;cy=B.y+B.h/2;draw()};
