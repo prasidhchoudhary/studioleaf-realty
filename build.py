@@ -249,16 +249,45 @@ def fit(p):
     return 'Best for 3–4 bedrooms'
 
 
+PAGES = {
+    'home': {
+        'path': 'index.html',
+        'sections': ['leafhero', 'top', 'about', 'plots', 'contact'],
+        'nav': [('#plots', 'Plots'), ('#architect', 'The architect'), ('/buying/', 'Buying in Goa'), ('#contact', 'Contact')],
+        'title': 'South Goa Plots',
+        'url': '/',
+    },
+    'buying': {
+        'path': 'buying/index.html',
+        'sections': ['symbols', 'bhead', 'lay', 'value', 'prices', 'compare', 'visit', 'before', 'contact'],
+        'nav': [('/#plots', 'All plots'), ('#lay', 'The south'), ('#prices', 'Prices'), ('#before', 'Before you buy'), ('#contact', 'Contact')],
+        'title': 'Buying land in South Goa | Studio LEAF Realty',
+        'url': '/buying/',
+    },
+}
+
+
 def build_index(PL):
     t = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
-    js = [{k: v for k, v in p.items() if not k.startswith('_') and k not in ('cost', 'n')} for p in PL]
+    js = [{k: v for k, v in p.items() if not k.startswith('_') and k not in ('cost', 'n', 'sk')} for p in PL]
     n = len(PL)
     sanad = sum(1 for p in PL if any(a.lower() == 'sanad' and c in ('ok',) for a, c, _ in p['st']))
-    out = (t.replace('/*@@PL@@*/[]', json.dumps(js, ensure_ascii=False).replace('</', '<\\/'))
-            .replace('@@NW@@', word(n)).replace('@@NWC@@', word(n).capitalize())
-            .replace('@@SANAD@@', word(sanad).capitalize())
-            .replace('@@LEAFART@@', (ROOT / 'src' / 'leafart.svg.html').read_text(encoding='utf-8')))
-    (ROOT / 'index.html').write_text(out, encoding='utf-8')
+    base = (t.replace('/*@@PL@@*/[]', json.dumps(js, ensure_ascii=False).replace('</', '<\\/'))
+             .replace('@@NW@@', word(n)).replace('@@NWC@@', word(n).capitalize())
+             .replace('@@SANAD@@', word(sanad).capitalize())
+             .replace('@@LEAFART@@', (ROOT / 'src' / 'leafart.svg.html').read_text(encoding='utf-8')))
+    for key, pg in PAGES.items():
+        keep = set(pg['sections'])
+        out = re.sub(r'<!--S:(\w+)-->([\s\S]*?)<!--/S-->',
+                     lambda m: m.group(2) if m.group(1) in keep else '', base)
+        nav = '<nav aria-label="Sections">' + ''.join(f'<a href="{h}">{html.escape(l)}</a>' for h, l in pg['nav']) + '</nav>'
+        out = out.replace('@@NAV@@', nav)
+        out = out.replace('<title>South Goa Plots</title>', f'<title>{html.escape(pg["title"])}</title>')
+        out = out.replace('<meta property="og:url" content="https://realty.studioleaf.co.in/">',
+                          f'<meta property="og:url" content="https://realty.studioleaf.co.in{pg["url"]}">')
+        dest = ROOT / pg['path']
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(out, encoding='utf-8')
 
 
 def build_plot_pages(PL):
