@@ -1,0 +1,18 @@
+name: Import client pages (one-time)
+on:
+  push:
+    paths: ['tools/import_client_pages.py']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/import_client_pages.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add chandor-shortlist
+          git diff --cached --quiet || git commit -m "Import Chandor client pages from the old Netlify site"
+          git push
