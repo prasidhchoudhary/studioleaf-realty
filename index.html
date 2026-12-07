@@ -139,6 +139,19 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 .card{scroll-margin-top:90px}.card:target{animation:flash 2.2s ease-out}@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--sage)}100%{box-shadow:0 0 0 0 transparent}}
 .maphint{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
 .map{border:1px solid var(--ink);border-bottom:0}
+
+.mapwrap{position:relative}
+.secbtn{position:absolute;z-index:3;width:30px;height:30px;margin-top:-15px;padding:0;border:1px solid var(--ink);border-radius:50%;cursor:pointer;font:600 12px/1 Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 50%,var(--ink) 50%);display:flex;align-items:flex-start;justify-content:center;padding-top:5px;transition:transform .15s}
+.secbtn:hover,.secbtn:focus-visible{transform:scale(1.12)}
+.secbtn[data-side=l]{left:-42px}.secbtn[data-side=r]{right:-42px}
+.secbtn[hidden]{display:none}
+.secdlg{width:min(1200px,96vw);max-width:none;padding:0;border:1px solid var(--ink);background:#fff}
+.secdlg::backdrop{background:rgba(26,26,24,.45)}
+.secdlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.secdlg-head p{margin:0;font-size:14px}
+.secdlg-body{overflow-x:auto;padding:16px}
+.secdlg-body svg{display:block;width:100%;min-width:900px;height:auto}
+@media(max-width:900px){.secbtn[data-side=l]{left:6px}.secbtn[data-side=r]{right:6px}}
 .mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
 .mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .mkey li{display:flex;align-items:center;gap:7px}.mkey .sw{width:16px;height:12px;margin:0}
@@ -289,7 +302,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <p>South Goa is the quieter half of the state: one long ribbon of sand from Velsao to Mobor, paddy fields and Indo-Portuguese houses behind it, and Margao as the market town that holds it all together.</p>
     <div class="cta-row"><a class="btn solid" href="#plots">See the ten plots</a><a class="btn" href="/buying/">Buying land in Goa</a></div>
   </div>
-  <div><div class="map" role="img" aria-label="Sketch map of Salcete, South Goa, with ten plots marked: Velsao and Utorda in the north; Sernabatim, Benaulim, Seraulim and the Colva side of Margao in the middle; Carmona to the south; and three plots inland around Chandor, east of Margao.">
+  <div class="mapwrap"><button type="button" class="secbtn" data-side="l" aria-label="Open section A–A drawing">A</button><button type="button" class="secbtn" data-side="r" aria-label="Open section A–A drawing">A</button><div class="map" role="img" aria-label="Sketch map of Salcete, South Goa, with ten plots marked: Velsao and Utorda in the north; Sernabatim, Benaulim, Seraulim and the Colva side of Margao in the middle; Carmona to the south; and three plots inland around Chandor, east of Margao.">
     <div class="zoomui" aria-label="Map zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Reset map" hidden>⤢</button></div>
     <svg viewBox="0 0 600 640" id="mapsvg">
       <defs>
@@ -345,11 +358,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
         <text x="150" y="58" font-size="14" style="fill:#4C696D">Zuari river</text>
         <text x="122" y="150" font-size="12.5" text-anchor="end">Bogmalo</text>
       </g>
-      <g class="secline" aria-label="Line of section A–A">
-        <path d="M60 272L588 373.6" stroke="var(--ink)" stroke-width=".9" stroke-dasharray="10 3 1.5 3" fill="none" opacity=".85"/>
-        <g class="secmark" transform="translate(52 270.5)"><path d="M-8 0A8 8 0 0 1 8 0Z" fill="var(--ink)"/><circle r="8" fill="none" stroke="var(--ink)" stroke-width="1"/><text y="-11" text-anchor="middle">A</text></g>
-        <g class="secmark" transform="translate(588 373.6)"><path d="M-8 0A8 8 0 0 1 8 0Z" fill="var(--ink)"/><circle r="8" fill="none" stroke="var(--ink)" stroke-width="1"/><text y="-11" text-anchor="middle">A</text></g>
-      </g>
+      <g class="secline" aria-hidden="true"><path d="M-40 252.8L640 383.6" stroke="var(--ink)" stroke-width=".9" stroke-dasharray="10 3 1.5 3" fill="none" opacity=".85"/></g>
       <g id="pins"></g>
       
       
@@ -492,6 +501,10 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 
 
 
+<dialog class="secdlg" id="secdlg" aria-label="Section A–A through Salcete">
+  <div class="secdlg-head"><p><b>Section A–A</b> through Salcete, west to east, along the line on the map. Not to scale.</p><button type="button" class="btn" data-close>Close</button></div>
+  <div class="secdlg-body"></div>
+</dialog>
 <section class="band contact" id="contact"><div class="wrap cgrid">
   <div>
     <h2>Walk the land with an architect</h2>
@@ -650,6 +663,21 @@ render();
 
 <script>
 {const h=document.querySelector('.leafhero');if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('on')}
+</script>
+
+<script>
+{const wrap=document.querySelector('.mapwrap');if(wrap){
+ const svg=document.getElementById('mapsvg'),map=wrap.querySelector('.map'),btns=wrap.querySelectorAll('.secbtn'),dlg=document.getElementById('secdlg');
+ const Y=x=>252.8+(383.6-252.8)*(x+40)/680;
+ const place=()=>{const vb=svg.viewBox.baseVal,r=map.getBoundingClientRect(),wr=wrap.getBoundingClientRect(),sc=r.height/vb.height;
+  [[btns[0],vb.x],[btns[1],vb.x+vb.width]].forEach(([b,x])=>{const yy=(Y(x)-vb.y)*sc;b.hidden=yy<0||yy>r.height;b.style.top=(r.top-wr.top+yy)+'px'})};
+ place();new ResizeObserver(place).observe(map);new MutationObserver(place).observe(svg,{attributes:true,attributeFilter:['viewBox']});
+ const open=()=>{const body=dlg.querySelector('.secdlg-body');if(!body.firstChild){const src=document.getElementById('sec');if(src){const c=src.cloneNode(true);c.removeAttribute('id');body.appendChild(c)}}
+  if(dlg.showModal)dlg.showModal();else document.getElementById('lay').scrollIntoView({behavior:'smooth'})};
+ btns.forEach(b=>b.addEventListener('click',open));
+ dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}}
 </script>
 </body>
 </html>

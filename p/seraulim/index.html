@@ -139,6 +139,19 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 .card{scroll-margin-top:90px}.card:target{animation:flash 2.2s ease-out}@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--sage)}100%{box-shadow:0 0 0 0 transparent}}
 .maphint{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
 .map{border:1px solid var(--ink);border-bottom:0}
+
+.mapwrap{position:relative}
+.secbtn{position:absolute;z-index:3;width:30px;height:30px;margin-top:-15px;padding:0;border:1px solid var(--ink);border-radius:50%;cursor:pointer;font:600 12px/1 Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 50%,var(--ink) 50%);display:flex;align-items:flex-start;justify-content:center;padding-top:5px;transition:transform .15s}
+.secbtn:hover,.secbtn:focus-visible{transform:scale(1.12)}
+.secbtn[data-side=l]{left:-42px}.secbtn[data-side=r]{right:-42px}
+.secbtn[hidden]{display:none}
+.secdlg{width:min(1200px,96vw);max-width:none;padding:0;border:1px solid var(--ink);background:#fff}
+.secdlg::backdrop{background:rgba(26,26,24,.45)}
+.secdlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.secdlg-head p{margin:0;font-size:14px}
+.secdlg-body{overflow-x:auto;padding:16px}
+.secdlg-body svg{display:block;width:100%;min-width:900px;height:auto}
+@media(max-width:900px){.secbtn[data-side=l]{left:6px}.secbtn[data-side=r]{right:6px}}
 .mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
 .mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .mkey li{display:flex;align-items:center;gap:7px}.mkey .sw{width:16px;height:12px;margin:0}
