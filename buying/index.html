@@ -155,7 +155,7 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 
 .goamap{background:#fff;overflow:visible!important;border-bottom:0}
 .gm-track{position:relative;height:250vh}
-@media(max-aspect-ratio:1/1){.gm-track{height:360vh}}
+@media(max-aspect-ratio:1/1){.gm-track{height:240vh}}
 .gm-frame{position:sticky;top:var(--hh,64px);height:calc(100vh - var(--hh,64px));height:calc(100svh - var(--hh,64px));overflow:hidden;border-bottom:1px solid var(--ink)}
 .gm-map.map{position:absolute;inset:0;aspect-ratio:auto;border:0;--paper:#FFFFFF;--sea:#D0E4E7}
 .gm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -182,6 +182,8 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
  .gm-leaf{--m:1.3}
  .gm-sea{display:none}
  .goamap .zoomui{top:10px;right:10px}
+ .ch-area{display:none}.ch-lbl text{transform:translateX(-30px)}
+ .secbtn[data-side=r]{display:none!important}
 }
 .mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
 .mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -447,7 +449,7 @@ function list(){
 if($('pins')){let h='';
  PL.filter(p=>p.lx).forEach(p=>{const ax=p.lx+5,ay=p.ly-5,ex=p.lx+20,dx=ex-p.mx,dy=ay-p.my,d=Math.hypot(dx,dy)||1,px=p.mx+dx/d*11,py=p.my+dy/d*11;h+=`<a href="${href(p)}"><path d="M${ax} ${ay}H${ex}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="var(--ink)" stroke-width=".9" fill="none"/><circle cx="${ax}" cy="${ay}" r="1.6" fill="var(--ink)"/><text class="lbl" x="${p.lx}" y="${p.ly-4}" text-anchor="end" font-size="14" font-weight="500">${p.name}</text><text class="lbl price" x="${p.lx}" y="${p.ly+12}" text-anchor="end" font-size="12">${cr(p.cost)}, ${IN(p.area)} m²</text></a>`});
  const ch=PL.filter(p=>!p.lx).sort((a,b)=>a.n-b.n);
- h+=`<a href="#chandor-1000"><path d="M520 390L512 404" stroke="var(--ink)" stroke-width=".8" fill="none"/><text class="halo" x="470" y="418" font-size="14" font-weight="500">Chandor area</text>`+ch.map((p,i)=>`<text class="halo price" x="470" y="${434+i*15}" font-size="12">${p.n}: ${cr(p.cost)}, ${IN(p.area)} m²</text>`).join('')+'</a>';
+ h+=`<a class="ch-lbl" href="#chandor-1000"><path d="M520 390L512 404" stroke="var(--ink)" stroke-width=".8" fill="none"/><text class="halo" x="470" y="418" font-size="14" font-weight="500">Chandor area</text>`+ch.map((p,i)=>`<text class="halo price" x="470" y="${434+i*15}" font-size="12">${p.n}: ${cr(p.cost)}<tspan class="ch-area">, ${IN(p.area)} m²</tspan></text>`).join('')+'</a>';
  h+=PL.map((p,i)=>`<g class="pin" style="animation-delay:${.15+i*.1}s"><a href="${href(p)}" aria-label="Plot ${p.n}, ${esc(p.name)}, ${cr(p.cost)}"><circle class="dot" cx="${p.mx}" cy="${p.my}" r="10" fill="#1A1A18" stroke="#fff" stroke-width="1.5"/><text x="${p.mx}" y="${p.my+4}" text-anchor="middle" font-size="11" font-weight="600" style="fill:#fff">${p.n}</text></a></g>`).join('');
  document.getElementById('pins').innerHTML=h;}
 /* strips */
@@ -541,11 +543,11 @@ render();
   track=document.querySelector('.gm-track'),frame=document.querySelector('.gm-frame'),caps=[...document.querySelectorAll('.gm-cap')],hdr=document.querySelector('header.top');
  // stops: [x0,y0,x1,y1], top = keep the top edge, cap = caption shown
  const WIDE=[{r:[740,0,1420,600],top:1,cap:0},{r:[980,820,1980,1720],cap:3}],
-       TALL=[{r:[880,0,1190,760],top:1,cap:0},{r:[1030,860,1580,1720],cap:1},{r:[1450,1000,1980,1650],cap:2}];
+       TALL=[{r:[880,0,1190,760],top:1,cap:0},{r:[925,0,1858,1882],right:1,cap:-1}];
  let a=1,stops=WIDE,p=0,k=1,cx=0,cy=0,B={x:0,y:0,w:W,h:H};
  const fit=(s)=>{const[x0,y0,x1,y1]=s.r;let w=x1-x0,h=y1-y0;if(w/h>a)h=w/a;else w=h*a;
    if(w>W){w=W;h=w/a}if(h>H){h=H;w=h*a}
-   let x=(x0+x1)/2-w/2,y=s.top?y0:(y0+y1)/2-h/2;x=Math.min(W-w,Math.max(0,x));y=Math.min(H-h,Math.max(0,y));return{x,y,w,h}};
+   let x=s.right&&w<x1-x0?x1-w:(x0+x1)/2-w/2,y=s.top?y0:(y0+y1)/2-h/2;x=Math.min(W-w,Math.max(0,x));y=Math.min(H-h,Math.max(0,y));return{x,y,w,h}};
  const ease=u=>u*u*(3-2*u);
  const view=()=>{const n=stops.length-1,f=p*n,i=Math.min(n-1,Math.floor(f)),u=f-i;
    if(n<1)return fit(stops[0]);
