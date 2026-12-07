@@ -153,35 +153,36 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 .secdlg-body svg{display:block;width:100%;min-width:900px;height:auto}
 @media(max-width:900px){.secbtn[data-side=l]{left:6px}.secbtn[data-side=r]{right:6px}}
 
-.goamap{border-bottom:1px solid var(--line);background:#fff}
-.gm-frame{position:relative}
-.gm-map.map{aspect-ratio:2400/1882;border:0;border-bottom:1px solid var(--ink);--paper:#FFFFFF;--sea:#D0E4E7}
+.goamap{background:#fff;overflow:visible!important;border-bottom:0}
+.gm-track{position:relative;height:250vh}
+@media(max-aspect-ratio:1/1){.gm-track{height:360vh}}
+.gm-frame{position:sticky;top:var(--hh,64px);height:calc(100vh - var(--hh,64px));height:calc(100svh - var(--hh,64px));overflow:hidden;border-bottom:1px solid var(--ink)}
+.gm-map.map{position:absolute;inset:0;aspect-ratio:auto;border:0;--paper:#FFFFFF;--sea:#D0E4E7}
 .gm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.gm-leaf{--m:1.35}.gm-leaf .la-outline path{stroke-width:3.6}.gm-leaf .la-roads{stroke-width:2}
-.gm-title,.gm-intro{position:absolute;left:max(4vw,16px);background:rgba(255,255,255,.93);border:1px solid var(--ink)}
-.gm-title{top:5%;max-width:min(24vw,360px);padding:18px 22px 20px}
-.gm-title .lh-big{font-size:clamp(24px,2.3vw,36px)}
-.gm-intro{top:49%;max-width:min(34vw,500px);padding:24px 28px 26px}
-.gm-intro h1{font-size:clamp(32px,3.4vw,54px);line-height:1.02}
-.gm-intro .lede{margin:14px 0 10px;font-size:17px}.gm-intro p{font-size:15px}
-.gm-under{padding-top:0}
-.goamap .mapbar{border-top:0}
+.gm-leaf{--m:1.1}.gm-leaf .la-outline path{stroke-width:3}.gm-leaf .la-roads{stroke-width:1.6}
+.gm-cap{position:absolute;z-index:2;left:max(4vw,16px);max-width:min(27vw,390px);background:rgba(255,255,255,.94);border:1px solid var(--ink);padding:18px 22px 20px;opacity:0;transition:opacity .2s linear;pointer-events:none}
+.gm-cap.show{pointer-events:auto}
+.gm-title{top:6%;opacity:1}
+.gm-cap.c-low{bottom:7%}
+.gm-cap .lh-big{font-size:clamp(24px,2.3vw,36px)}
+.gm-cap .cap-h{margin:0;font:300 clamp(22px,1.9vw,30px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
+.gm-next{display:inline-block;margin-top:14px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.gm-under{padding-top:8px}
+.gm-intro{max-width:780px;padding:40px 0 22px}
+.gm-intro h1{font-size:clamp(32px,4vw,54px);line-height:1.02}
+.gm-intro .lede{margin:16px 0 10px;font-size:18px}
+.goamap .mapbar{margin-top:6px}
 .goamap .zoomui{top:16px;right:16px}
-.gm-frame:has(.zoomed) .gm-title,.gm-frame:has(.zoomed) .gm-intro{opacity:0;pointer-events:none}
-.gm-title,.gm-intro{transition:opacity .3s}
 .leafhero.on .gm-title{animation:lafade 1.2s ease-out .4s both}
-@media(max-width:1180px){
- .gm-title,.gm-intro{position:static;max-width:none;border:0;background:none;padding:18px max(5vw,16px) 6px}
- .gm-frame{display:flex;flex-direction:column}.gm-map{order:0}.gm-title{order:1}.gm-intro{order:2}
- .gm-intro .cta-row{margin-bottom:12px}
-}
-@media(min-width:901px) and (max-width:1180px){.gm-title,.gm-intro{max-width:760px}}
-@media(max-width:900px){
- .gm-map.map{aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:460px;max-height:920px}
- .gm-leaf{--m:1.7}
+@media(max-width:760px){
+ .gm-cap{left:10px;right:10px;max-width:none;padding:14px 16px 15px}
+ .gm-title{top:auto;bottom:10px}
+ .gm-cap.c-low{bottom:10px}
+ .gm-cap .lh-big{font-size:25px}.gm-cap .lh-sub{font-size:14px;margin-top:8px}
+ .gm-leaf{--m:1.3}
  .gm-sea{display:none}
+ .goamap .zoomui{top:10px;right:10px}
 }
-@media(max-width:600px){.gm-map.map{aspect-ratio:1030/1882;height:auto;min-height:0;max-height:none}}
 .mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
 .mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .mkey li{display:flex;align-items:center;gap:7px}.mkey .sw{width:16px;height:12px;margin:0}
@@ -318,6 +319,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <p class="lede" style="max-width:46em;margin-top:14px">How the south is laid out, what land costs here, the checks we run before you sign, and a day plan to see every plot. For the plots themselves, see <a href="/#plots">the list on the home page</a>.</p>
 </div></section><!--/S-->
 <!--S:top--><section class="leafhero goamap" id="top" aria-label="Map of Goa">
+  <div class="gm-track">
   <div class="gm-frame mapwrap">
     <button type="button" class="secbtn" data-side="l" aria-label="Open section A–A drawing">A</button><button type="button" class="secbtn" data-side="r" aria-label="Open section A–A drawing">A</button>
     <div class="map gm-map" role="img" aria-label="Map of Goa. In the north, a leaf grows its veins over the roads around Panaji, the Studio LEAF motif. In the south, Salcete with @@NW@@ plots marked: Velsao and Utorda on the northern coast; Seraulim, the Colva side of Margao, Sernabatim, Benaulim and Carmona in the beach villages; and three plots inland around Chandor.">
@@ -392,20 +394,34 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <g class="secline" aria-hidden="true"><path d="M950 1212.4L2400 1491.3" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="18 5 3 5" fill="none" opacity=".85"/></g>
       </svg>
     </div>
-    <div class="gm-title">
+    <div class="gm-cap gm-title" data-cap="0">
       <p class="lh-eye">Studio LEAF Realty</p>
       <p class="lh-big">Plots in South Goa,<br>chosen by an architect.</p>
       <p class="lh-sub">Every plot here is checked by an architect for title, zone, access and what you can build.</p>
+      <a class="gm-next" href="#plots">Scroll down to travel south</a>
     </div>
+    <div class="gm-cap c-low" data-cap="1">
+      <p class="lh-eye">The coast</p>
+      <p class="cap-h">Seven plots in the beach villages of Salcete, from Velsao to Carmona.</p>
+    </div>
+    <div class="gm-cap c-low" data-cap="2">
+      <p class="lh-eye">Inland</p>
+      <p class="cap-h">Three plots around Chandor, among paddy fields and old mansions.</p>
+    </div>
+    <div class="gm-cap c-low" data-cap="3">
+      <p class="lh-eye">South Goa</p>
+      <p class="cap-h">Ten plots, from the beach villages of Salcete to the old village of Chandor.</p>
+    </div>
+  </div>
+  </div>
+  <div class="wrap gm-under">
     <div class="gm-intro">
       <h1>South Goa, from the coast to the villages</h1>
       <p class="lede">New to this side of Goa? Here are @@NW@@ plots I can show you, from the beach lanes of Salcete to the old village of Chandor.</p>
       <p>South Goa is the quieter half of the state: one long ribbon of sand from Velsao to Mobor, paddy fields and Indo-Portuguese houses behind it, and Margao as the market town that holds it all together.</p>
       <div class="cta-row"><a class="btn solid" href="#plots">See the @@NW@@ plots</a><a class="btn" href="/buying/">Buying land in Goa</a></div>
     </div>
-  </div>
-  <div class="wrap gm-under">
-  <div class="mapbar">
+    <div class="mapbar">
     <ul class="mkey">
       <li><span class="sw sw-north"></span>Northern coast</li>
       <li><span class="sw sw-beach"></span>Beach villages</li>
@@ -742,24 +758,49 @@ render();
 
 
 <script>
-{const box=document.querySelector('.gm-map');if(box){const svg=document.getElementById('mapsvg'),W=2400,H=1882,MAX=5,reset=box.querySelector('[data-z=reset]');
- let B={x:0,y:0,w:W,h:H},k=1,cx=W/2,cy=H/2;
- const base=()=>{const r=box.getBoundingClientRect(),a=r.width/Math.max(1,r.height);let w=W,h=W/a;if(h>H){h=H;w=H*a}
-   const mob=innerWidth<=900,c=mob?1435:W/2;B={w,h,x:Math.min(W-w,Math.max(0,c-w/2)),y:mob?0:(H-h)/2}};
+{const box=document.querySelector('.gm-map');if(box){
+ const svg=document.getElementById('mapsvg'),W=2400,H=1882,MAX=5,reset=box.querySelector('[data-z=reset]'),
+  track=document.querySelector('.gm-track'),frame=document.querySelector('.gm-frame'),caps=[...document.querySelectorAll('.gm-cap')],hdr=document.querySelector('header.top');
+ // stops: [x0,y0,x1,y1], top = keep the top edge, cap = caption shown
+ const WIDE=[{r:[740,0,1420,600],top:1,cap:0},{r:[980,820,1980,1720],cap:3}],
+       TALL=[{r:[880,0,1190,760],top:1,cap:0},{r:[1030,860,1580,1720],cap:1},{r:[1450,1000,1980,1650],cap:2}];
+ let a=1,stops=WIDE,p=0,k=1,cx=0,cy=0,B={x:0,y:0,w:W,h:H};
+ const fit=(s)=>{const[x0,y0,x1,y1]=s.r;let w=x1-x0,h=y1-y0;if(w/h>a)h=w/a;else w=h*a;
+   if(w>W){w=W;h=w/a}if(h>H){h=H;w=h*a}
+   let x=(x0+x1)/2-w/2,y=s.top?y0:(y0+y1)/2-h/2;x=Math.min(W-w,Math.max(0,x));y=Math.min(H-h,Math.max(0,y));return{x,y,w,h}};
+ const ease=u=>u*u*(3-2*u);
+ const view=()=>{const n=stops.length-1,f=p*n,i=Math.min(n-1,Math.floor(f)),u=f-i;
+   if(n<1)return fit(stops[0]);
+   const A=fit(stops[i]),C=fit(stops[i+1]),t=ease(Math.min(1,Math.max(0,(u-.18)/.64)));
+   const lw=Math.exp(Math.log(A.w)*(1-t)+Math.log(C.w)*t),lh=lw/a;
+   const mx=(A.x+A.w/2)*(1-t)+(C.x+C.w/2)*t,my=(A.y+A.h/2)*(1-t)+(C.y+C.h/2)*t;
+   return{x:mx-lw/2,y:my-lh/2,w:lw,h:lh}};
  const clamp=()=>{k=Math.min(MAX,Math.max(1,k));const w=B.w/k,h=B.h/k;cx=Math.min(W-w/2,Math.max(w/2,cx));cy=Math.min(H-h/2,Math.max(h/2,cy))};
- const draw=()=>{clamp();const w=B.w/k,h=B.h/k;svg.setAttribute('viewBox',`${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);box.classList.toggle('zoomed',k>1.01);reset.hidden=k<=1.01};
- const home=()=>{base();k=1;cx=B.x+B.w/2;cy=B.y+B.h/2;draw()};
- const toMap=(x,y)=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(x,y).matrixTransform(m);return[p.x,p.y]};
- const zoomAt=(f,px,py)=>{const[mx,my]=px==null?[cx,cy]:toMap(px,py),k0=k;k=Math.min(MAX,Math.max(1,k*f));const s=k0/k;cx=mx+(cx-mx)*s;cy=my+(cy-my)*s;draw()};
- home();let lw=innerWidth;new ResizeObserver(()=>{if(k<=1.01||innerWidth!==lw){lw=innerWidth;home()}}).observe(box);
- box.querySelector('.zoomui').addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;if(z==='in')zoomAt(1.6);else if(z==='out')zoomAt(1/1.6);else home()});
+ const draw=()=>{if(k<=1.01){k=1;cx=B.x+B.w/2;cy=B.y+B.h/2}clamp();const w=B.w/k,h=B.h/k;
+   svg.setAttribute('viewBox',`${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);box.classList.toggle('zoomed',k>1.01);reset.hidden=k<=1.01};
+ const showCaps=()=>{const n=stops.length-1;caps.forEach(c=>{const id=+c.dataset.cap,i=stops.findIndex(s=>s.cap===id);let o=0;
+   if(i>=0){const d=Math.abs(p*n-i);o=Math.max(0,Math.min(1,1-(d-.2)/.14))}
+   if(k>1.01)o=0;c.style.opacity=o;c.classList.toggle('show',o>.5)})};
+ const measure=()=>{const hh=hdr?Math.round(hdr.getBoundingClientRect().height):64;document.documentElement.style.setProperty('--hh',hh+'px');
+   const r=box.getBoundingClientRect();a=r.width/Math.max(1,r.height);stops=a<1?TALL:WIDE};
+ const onScroll=()=>{const r=track.getBoundingClientRect(),hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||64,
+   tot=track.offsetHeight-frame.offsetHeight;p=tot>0?Math.min(1,Math.max(0,(hh-r.top)/tot)):0;
+   if(k>1.01)k=1;B=view();draw();showCaps()};
+ measure();onScroll();
+ addEventListener('scroll',onScroll,{passive:true});
+ new ResizeObserver(()=>{measure();onScroll()}).observe(box);
+ caps[0].querySelector('.gm-next')?.addEventListener('click',e=>{e.preventDefault();const tot=track.offsetHeight-frame.offsetHeight;
+   scrollTo({top:scrollY+track.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||64)+tot/(stops.length-1),behavior:'smooth'})});
+ const toMap=(x,y)=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(x,y).matrixTransform(m);return[q.x,q.y]};
+ const zoomAt=(f,px,py)=>{const[mx,my]=px==null?[cx,cy]:toMap(px,py),k0=k;k=Math.min(MAX,Math.max(1,k*f));const s=k0/k;cx=mx+(cx-mx)*s;cy=my+(cy-my)*s;draw();showCaps()};
+ box.querySelector('.zoomui').addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;if(z==='in')zoomAt(1.6);else if(z==='out')zoomAt(1/1.6);else{k=1;draw();showCaps()}});
  box.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoomAt(Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
  box.addEventListener('dblclick',e=>{if(e.target.closest('a,.zoomui'))return;zoomAt(1.8,e.clientX,e.clientY)});
  const pts=new Map();let moved=0,start=null,pinch=null;
  box.addEventListener('pointerdown',e=>{if(e.target.closest('.zoomui'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;
-   if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k}}else start={x:e.clientX,y:e.clientY,cx,cy}});
+   if(pts.size===2){const[a1,b1]=[...pts.values()];pinch={d:Math.hypot(a1[0]-b1[0],a1[1]-b1[1]),k}}else start={x:e.clientX,y:e.clientY,cx,cy}});
  box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
-   if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch.k*d/pinch.d/k,(a[0]+b[0])/2,(a[1]+b[1])/2);moved=9;return}
+   if(pts.size===2&&pinch){const[a1,b1]=[...pts.values()],d=Math.hypot(a1[0]-b1[0],a1[1]-b1[1]);zoomAt(pinch.k*d/pinch.d/k,(a1[0]+b1[0])/2,(a1[1]+b1[1])/2);moved=9;return}
    if(!start||k<=1.01)return;const r=box.getBoundingClientRect(),dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=9;box.classList.add('dragging');if(!box.hasPointerCapture(e.pointerId))box.setPointerCapture(e.pointerId)}
    const u=B.w/k/r.width;cx=start.cx-dx*u;cy=start.cy-dy*u;draw()});
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){start=null;box.classList.remove('dragging')}};
@@ -779,7 +820,7 @@ render();
  const place=()=>{const vb=svg.viewBox.baseVal,m=svg.getScreenCTM(),wr=wrap.getBoundingClientRect(),r=map.getBoundingClientRect();if(!m)return;
   const pad=16*vb.width/r.width;
   [[btns[0],Math.max(X0,vb.x+pad)],[btns[1],Math.min(X1,vb.x+vb.width-pad)]].forEach(([b,x])=>{const p=new DOMPoint(x,Y(x)).matrixTransform(m),t=p.y-wr.top,l=p.x-wr.left;
-   b.hidden=t<0||t>r.height||l<0||l>r.width;b.style.top=t+'px';b.style.left=(l-15)+'px';b.style.right='auto'})};
+   b.hidden=t<0||t>r.height||l<0||l>r.width||(b===btns[0]&&vb.x>X0);b.style.top=t+'px';b.style.left=(l-15)+'px';b.style.right='auto'})};
  place();new ResizeObserver(place).observe(map);new MutationObserver(place).observe(svg,{attributes:true,attributeFilter:['viewBox']});
  const open=()=>{const body=dlg.querySelector('.secdlg-body');if(!body.firstChild){const src=document.getElementById('sec');if(src){const c=src.cloneNode(true);c.removeAttribute('id');body.appendChild(c)}}
   if(dlg.showModal)dlg.showModal();else document.getElementById('lay').scrollIntoView({behavior:'smooth'})};
