@@ -35,6 +35,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Manrope,
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--paper)}
+.zn-north{fill:#B9CCD3;opacity:.55}.zn-beach{fill:var(--sage);opacity:.28}.zn-inland{fill:#D8C59A;opacity:.45}
+.maplegend text{font:500 10.5px Manrope,system-ui,sans-serif;fill:var(--ink)}
+.znl{font:600 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;fill:#4f5e49;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.sw{display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:.02em;border:1px solid rgba(0,0,0,.25)}
+.sw-north{background:#d3dfe3}.sw-beach{background:#c9d6c1}.sw-inland{background:#e6d9b9}
 .leafhero{position:relative;background:var(--linen);border-bottom:1px solid var(--line);overflow:hidden}
 .leafart{display:block;width:100%;height:clamp(300px,46vw,640px)}
 .la-outline path{fill:none;stroke:#3F7F47;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
@@ -290,8 +295,13 @@ h2{font-size:clamp(30px,3.6vw,44px)}
         <path d="M600 450C560 480 548 530 565 575C575 600 590 615 600 620"/>
         <path d="M600 480C578 505 572 540 582 572C588 590 595 600 600 604"/>
       </g>
+      <g class="zones">
+        <path class="zn zn-north" d="M206 150L221 198L230 253L239 287L246 300L318 300L306 200L292 150Z"/>
+        <path class="zn zn-beach" d="M246 300L251 309L260 336L265 371L268 398L279 464L296 575L309 640L348 640L342 560L340 470L340 400L338 360L330 300Z"/>
+        <path class="zn zn-inland" d="M355 300C400 255 520 262 572 300C598 360 560 425 498 430C428 435 368 405 355 300Z"/>
+      </g>
       <path d="M355 300C400 255 520 262 572 300C598 360 560 425 498 430C428 435 368 405 355 300Z" fill="url(#paddy)"/>
-      <path d="M212 164L221 198L230 253L239 287L251 309L260 336L265 371L268 398L279 464L296 575L309 640L338 640L324 575L308 464L298 398L294 371L290 336L282 309L270 287L260 253L252 198L244 160Z" fill="var(--sage)" opacity=".18"/>
+      
       <path d="M0 0H150L200 14L300 22L450 24L600 28V58L480 66L380 60L300 70L220 72L140 64L80 58L22 64L30 92L70 112L116 131L212 164L221 198L230 253L239 287L251 309L260 336L265 371L268 398L279 464L296 575L309 640H0Z" fill="var(--sea)"/>
       <path d="M0 0H150L200 14L300 22L450 24L600 28V58L480 66L380 60L300 70L220 72L140 64L80 58L22 64L30 92L70 112L116 131L212 164L221 198L230 253L239 287L251 309L260 336L265 371L268 398L279 464L296 575L309 640H0Z" fill="url(#waves)"/>
       <path d="M150 0L200 14L300 22L450 24L600 28" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
@@ -320,8 +330,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
         <circle cx="430" cy="300" r="3" fill="var(--soft)"/><text x="438" y="296" fill="var(--soft)">Curtorim</text>
         <circle cx="268" cy="333" r="3" fill="var(--soft)"/><text x="273" y="322" fill="var(--soft)" font-size="12">Colva</text>
         <circle cx="305" cy="575" r="3" fill="var(--soft)"/><text x="316" y="579" fill="var(--soft)">Cavelossim</text>
-        <text x="492" y="470" font-size="12" fill="var(--sage-d)">paddy and villages</text>
-        <text x="330" y="505" font-size="12" fill="var(--sage-d)" transform="rotate(78 330 505)">beach belt</text>
+        
+        
       </g>
       <g font-family="Fraunces,Georgia,serif" font-style="italic" fill="var(--soft)">
         <text x="36" y="474" font-size="20">Arabian Sea</text>
@@ -330,6 +340,19 @@ h2{font-size:clamp(30px,3.6vw,44px)}
         <text x="286" y="612" font-size="13" text-anchor="end">Varca and Mobor beaches</text>
       </g>
       <g font-size="11.5" fill="var(--soft)"><text class="lbl" x="40" y="556">North to Panaji: about 1 h</text><text class="lbl" x="40" y="572">To Mopa airport: 2–2.5 h</text></g>
+      <g class="secline" aria-label="Line of section A–A">
+        <path d="M198 320L572 361" stroke="var(--ink)" stroke-width="1" stroke-dasharray="12 4 2 4" fill="none"/>
+        <path d="M198 320L213 321.6M557 359.4L572 361" stroke="var(--ink)" stroke-width="3" fill="none"/>
+        <path d="M198 320L204 308L210 320.7Z M572 361L566 349L560 360.3Z" fill="var(--ink)"/>
+        <g class="halo" font-size="12" font-weight="600"><text x="190" y="325" text-anchor="end">A</text><text x="578" y="366">A</text></g>
+      </g>
+      <g class="maplegend" transform="translate(452 466)">
+        <rect width="140" height="88" fill="var(--paper)" stroke="var(--line)"/>
+        <rect class="zn-north" x="10" y="10" width="12" height="12"/><text x="30" y="20">Northern coast</text>
+        <rect class="zn-beach" x="10" y="28" width="12" height="12"/><text x="30" y="38">Beach villages</text>
+        <rect class="zn-inland" x="10" y="46" width="12" height="12"/><text x="30" y="56">Inland villages</text>
+        <path d="M10 72H22" stroke="var(--ink)" stroke-dasharray="5 2 1 2"/><text x="30" y="76">Section line A–A</text>
+      </g>
       <g id="pins"></g>
       <g transform="translate(560 590)" class="halo"><path d="M0-22L7 4L0-2L-7 4Z" fill="var(--ink)"/><text y="20" text-anchor="middle" font-size="12">N</text></g>
       <g transform="translate(40 620)" font-size="11" fill="var(--soft)"><path d="M0 0H40" stroke="var(--ink)" stroke-width="1.5"/><path d="M0-4V4M20-3V3M40-4V4" stroke="var(--ink)"/><text x="48" y="4">2 km</text></g>
@@ -356,7 +379,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <div class="layhead">
     <div>
       <h2>The lie of the land</h2>
-      <p class="lede">Most of what a new buyer looks at in the south sits in one taluka, Salcete. Think of it in three strips running north to south: two along the sand, one among the paddy fields.</p>
+      <p class="lede">On the map above, the plots fall into three shaded strips: the <span class="nowrap"><span class="sw sw-north"></span>northern coast</span>, the <span class="nowrap"><span class="sw sw-beach"></span>beach villages</span> along the sand, and the <span class="nowrap"><span class="sw sw-inland"></span>inland villages</span> among the paddy fields. The drawing below cuts across all three along the line A–A on the map, from the sea to the foot of the Ghats.</p>
     </div>
     <ul class="key" aria-label="Symbol key">
       <li><svg class="ico"><use href="#i-plane"/></svg>Dabolim airport</li>
@@ -368,16 +391,17 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <figure class="pano scroll" aria-label="Section through Salcete">
     <svg id="sec" viewBox="0 -78 2160 530" role="img" aria-label="Pen drawing of a section through Salcete from west to east: the sea and an outrigger canoe, palms and a beach shack, tiled-roof village houses, the NH 66, Margao, paddy fields, Chandor's church and a Portuguese-era mansion, with the Western Ghats behind. The plots near the coast and the inland plots are marked beneath.">
       <use href="#goasec" x="0" y="0" width="2160" height="330"/>
+      <g font-family="Manrope,system-ui,sans-serif" font-weight="600" font-size="26" fill="var(--ink)"><text x="-2" y="300">A</text><text x="2144" y="300">A</text></g>
       <g id="secnotes"></g>
     </svg>
   </figure>
-  <p class="cap" style="padding:10px 0 0">Section through Salcete, west to east, from the sea to the foot of the Ghats. Not to scale.</p>
+  <p class="cap" style="padding:10px 0 0"><b>Section A–A</b> through Salcete, west to east, along the line marked on the map: from the sea, past Colva and Margao, to Chandor and the Ghats. Not to scale.</p>
   <div class="belts">
     <article class="belt">
       <svg class="art" viewBox="480 122 380 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Detail of the section drawing: tiled-roof village houses among coconut palms"><use href="#goasec" x="0" y="0" width="2160" height="330"/></svg>
       <p class="cap">Tiled village houses among the palms</p>
       <div class="bd">
-        <h3>The northern coast</h3>
+        <h3><span class="sw sw-north" aria-hidden="true"></span>The northern coast</h3>
         <p><b>Velsao, Cansaulim, Utorda, Majorda.</b> Closest to Dabolim airport, quieter beaches, larger family plots and a few gated villa pockets. Good if you fly in and out often.</p>
         <ul class="flist" data-k="n"></ul>
       </div>
@@ -386,7 +410,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <svg class="art" viewBox="40 74 488 248" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Detail of the section drawing: an outrigger fishing canoe, palms and a thatched beach shack"><use href="#goasec" x="0" y="0" width="2160" height="330"/></svg>
       <p class="cap">An outrigger canoe and a thatched beach shack</p>
       <div class="bd">
-        <h3>The beach villages</h3>
+        <h3><span class="sw sw-beach" aria-hidden="true"></span>The beach villages</h3>
         <p><b>Colva, Seraulim, Sernabatim, Benaulim, Varca, Carmona.</b> The classic South Goa stretch: wide sand, fishing boats, cafés and resorts, ten to fifteen minutes from Margao. Higher land rates, livelier in season.</p>
         <ul class="flist" data-k="b"></ul>
       </div>
@@ -395,7 +419,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <svg class="art" viewBox="1325 0 630 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Detail of the section drawing: the village church with its bell tower and a Portuguese-era mansion"><use href="#goasec" x="0" y="0" width="2160" height="330"/></svg>
       <p class="cap">Chandor's church and a Portuguese-era mansion</p>
       <div class="bd">
-        <h3>The inland villages</h3>
+        <h3><span class="sw sw-inland" aria-hidden="true"></span>The inland villages</h3>
         <p><b>Chandor, Loutolim, Curtorim.</b> Paddy fields, temples and chapels, and Goa's grandest old Portuguese-era mansions. Chandor was once a royal capital of the Kadambas. About half the coastal land rate.</p>
         <ul class="flist" data-k="i"></ul>
       </div>
