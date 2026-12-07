@@ -41,7 +41,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Manrope,
 .znl{font:600 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;fill:#4f5e49;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 .sw{display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:.02em;border:1px solid rgba(26,26,24,.45)}
 .sw-north{background:#C5E3D7 repeating-linear-gradient(135deg,transparent 0 3px,#628A7C 3px 4px)}.sw-beach{background:#D3E0C4 radial-gradient(#70815B .9px,transparent 1.2px) 0 0/4px 4px}.sw-inland{background:#ECDCBD repeating-linear-gradient(0deg,transparent 0 3px,#9C8255 3px 4px)}
-.leafhero{position:relative;background:var(--linen);border-bottom:1px solid var(--line);overflow:hidden}
+.leafhero{position:relative;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
 .leafart{display:block;width:100%;height:clamp(300px,46vw,640px)}
 .la-outline path{fill:none;stroke:#3F7F47;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .la-veins path{fill:none;stroke:#3F7F47;stroke-width:calc(var(--w)*var(--m,1));stroke-linecap:round;stroke-linejoin:round}
@@ -53,12 +53,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Manrope,
 @keyframes lafade{from{opacity:0}}
 @keyframes laline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes lagrow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.lh-text{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(30vw,420px)}
+.lh-text{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(32vw,440px);background:rgba(255,255,255,.92);border:1px solid var(--ink);padding:22px 26px 24px}
 .lh-eye{margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-d);font-weight:400}
 .lh-big{margin:0;font:400 clamp(28px,3vw,46px)/1.06 Fraunces,Georgia,serif;color:var(--ink)}
 .lh-sub{margin:14px 0 0;font-size:15px;color:var(--soft);max-width:30ch}
 .leafhero.on .lh-text{animation:lafade 1.2s ease-out .4s both}
-@media(max-width:760px){.la-veins{--m:1.1}.leafart{height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:420px;max-height:900px}.lh-text{position:static;transform:none;max-width:none;padding:18px max(5vw,16px) 22px}}
+@media(max-width:760px){.lh-text{border:0;background:none}.la-veins{--m:1.1}.leafart{height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:420px;max-height:900px}.lh-text{position:static;transform:none;max-width:none;padding:18px max(5vw,16px) 22px}}
 
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(40px,6vw,64px)}
