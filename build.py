@@ -284,6 +284,7 @@ def build_plot_pages(PL):
             'FP': inr(p['fp']), 'TWO': inr(p['fp'] * 2 * SQ), 'SB': str(p['sb']), 'CHECKS': checks,
             'OTHERS': others, 'WA': wa, 'PLOTLABEL': e(f'Plot {p["n"]}: {p["name"]}, {inr(p["area"])} m², {crore(p["cost"])}'),
             'ID': p['id'],
+            'PLOTJSON': json.dumps(f'Plot {p["n"]}, {p["name"]}, {inr(p["area"])} m², {crore(p["cost"])} ({url})', ensure_ascii=False).replace('</', '<\\/'),
         }
         out = t
         for k, v in vals.items():

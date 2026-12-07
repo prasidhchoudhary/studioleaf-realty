@@ -234,22 +234,22 @@ footer{background:var(--ink);color:#BEB8AA;padding:22px max(5vw,16px);font-size:
 <section class="band alt" id="ask"><div class="wrap">
   <h2>Request details</h2>
   <p class="lede">Tell us a little about what you are looking for. We will send the location, survey details and a visit slot for this plot.</p>
-  <form class="form" action="https://formsubmit.co/studioleafgoa@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="Plot enquiry: Plot 2: Utorda, 456 m², ₹1.82 Cr">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://realty.studioleaf.co.in/thanks/">
-    <input type="hidden" name="Plot" value="Plot 2: Utorda, 456 m², ₹1.82 Cr (https://realty.studioleaf.co.in/p/utorda/)">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="form" id="ask-form">
     <div class="row2">
-      <label>Your name<input name="Name" required autocomplete="name"></label>
-      <label>WhatsApp or phone<input name="Phone" type="tel" required autocomplete="tel"></label>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>WhatsApp or phone<input name="phone" type="tel" required autocomplete="tel"></label>
     </div>
     <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
-    <label>What are you planning?<textarea name="Message" rows="4">I'd like to know more about plot 2 (Utorda).</textarea></label>
-    <div><button class="btn solid" type="submit">Send request</button></div>
-    <p class="small">Your details go only to Studio LEAF. We reply within a day.</p>
+    <label>What are you planning?<textarea name="msg" rows="4">I'd like to know more about plot 2 (Utorda).</textarea></label>
+    <div class="acts"><button class="btn wa" type="submit">Send on WhatsApp</button><a class="btn" id="ask-mail" href="#">Send by email instead</a></div>
+    <p class="small">Your request goes straight to Ar. Prasidh Choudhary, Studio LEAF. We reply within a day.</p>
   </form>
+  <script>
+  {const f=document.getElementById('ask-form'),plot="Plot 2, Utorda, 456 m², ₹1.82 Cr (https://realty.studioleaf.co.in/p/utorda/)";
+   const text=()=>{const d=new FormData(f);return `Plot enquiry: ${plot}\nName: ${d.get('name')}\nPhone: ${d.get('phone')}${d.get('email')?`\nEmail: ${d.get('email')}`:''}\n\n${d.get('msg')}`};
+   f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;window.open('https://wa.me/919209008327?text='+encodeURIComponent(text()),'_blank','noopener')});
+   document.getElementById('ask-mail').addEventListener('click',e=>{e.preventDefault();if(!f.reportValidity())return;location.href='mailto:studioleafgoa@gmail.com?subject='+encodeURIComponent('Plot enquiry: '+plot)+'&body='+encodeURIComponent(text())});}
+  </script>
 </div></section>
 
 <section class="band"><div class="wrap">
