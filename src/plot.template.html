@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#DDD8CC">
+<title>@@TITLE@@ | Studio LEAF Realty</title>
+<meta name="description" content="@@DESC@@">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio LEAF Realty">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="@@DESC@@">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:image" content="@@OG@@">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="@@URL@@">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M6 29C9 20 13 12 20 2' stroke='%238FA882' stroke-width='2' fill='none'/%3E%3Cg fill='%238FA882'%3E%3Cellipse cx='9' cy='20' rx='2.6' ry='5.5' transform='rotate(-50 9 20)'/%3E%3Cellipse cx='14' cy='15' rx='2.6' ry='5.5' transform='rotate(40 14 15)'/%3E%3Cellipse cx='16' cy='8' rx='2.4' ry='5' transform='rotate(-40 16 8)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>@@STYLE@@
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:18px}
+.crumb{font-size:14.5px;color:var(--soft);text-decoration:none}.crumb:hover{color:var(--ink)}
+.pp .price{margin-top:14px}
+.form{display:grid;gap:12px;max-width:620px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.form input,.form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px}
+.form input:focus,.form textarea:focus{outline:2px solid var(--sage-d);outline-offset:1px}
+.form .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hp{position:absolute;left:-5000px}
+.others{list-style:none;padding:0;margin:0;columns:2;column-gap:40px}
+.others li{padding:6px 0;break-inside:avoid;border-bottom:1px solid var(--line);font-size:15px}
+.others a{color:var(--ink)}
+@media(max-width:900px){.pp{grid-template-columns:minmax(0,1fr)}.others{columns:1}}
+@media(max-width:600px){.form .row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="Studio LEAF Realty, all plots">
+    @@LOGO@@
+    <small>Realty</small>
+  </a>
+  <nav aria-label="Sections"><a href="/#plots">All plots</a><a href="#ask">Ask about this plot</a><a href="/#visit">Visit day</a><a href="/#contact">Contact</a></nav>
+</header>
+
+<section class="band"><div class="wrap">
+  <a class="crumb" href="/#plots">← All South Goa plots</a>
+  <div class="pp">
+    <div>
+      <div class="top" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:14px"><span class="num">Plot @@N@@</span><span class="tag">@@TAG@@</span></div>
+      <h1 style="margin-top:4px">@@NAME@@</h1>
+      <p class="lede" style="margin-top:8px">@@WHERE@@</p>
+      <div class="price"><b>@@PRICE@@</b><span><span class="nowrap">@@AREA@@ m², @@SQFT@@ sq ft</span><br><span class="nowrap">₹@@RATE@@ / m²</span></span></div>
+      <dl><dt>Beach</dt><dd>@@BEACH@@</dd><dt>Zone</dt><dd>@@ZONE@@</dd><dt>Approvals</dt><dd>@@APPR@@</dd>
+      <dt>Can build</dt><dd><span class="nowrap">@@S2@@–@@S1@@ sq ft</span> <span class="soft">(indicative)</span></dd><dt>Suits</dt><dd>@@FIT@@</dd></dl>
+      <p style="font-size:16px">@@NOTE@@</p>
+      <p class="note"><b>Being confirmed:</b> @@CHECK@@</p>
+      <div class="acts" style="margin-top:18px"><a class="btn wa" href="@@WA@@" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn" href="#ask">Request details</a></div>
+    </div>
+    <div class="fz" style="border-top:0;padding-top:0">
+      <h4>Our feasibility read</h4>
+      <p class="fzv">@@VERDICT@@</p>
+      @@SKETCH@@
+      <p class="fzc">House shown: about @@FP@@ m² on the ground, so roughly @@TWO@@ sq ft over two floors. @@SB@@ m setback line, dashed.</p>
+      <ul class="fzs">@@CHECKS@@</ul>
+      <p class="small" style="margin-top:12px">Built-up figures use typical Goa settlement-zone limits (S1 80%, S2 60%). Zone, setbacks and access are confirmed before you buy.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="ask"><div class="wrap">
+  <h2>Request details</h2>
+  <p class="lede">Tell us a little about what you are looking for. We will send the location, survey details and a visit slot for this plot.</p>
+  <form class="form" action="https://formsubmit.co/studioleafgoa@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Plot enquiry: @@PLOTLABEL@@">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://realty.studioleaf.co.in/thanks/">
+    <input type="hidden" name="Plot" value="@@PLOTLABEL@@ (@@URL@@)">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row2">
+      <label>Your name<input name="Name" required autocomplete="name"></label>
+      <label>WhatsApp or phone<input name="Phone" type="tel" required autocomplete="tel"></label>
+    </div>
+    <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+    <label>What are you planning?<textarea name="Message" rows="4">I'd like to know more about plot @@N@@ (@@NAME@@).</textarea></label>
+    <div><button class="btn solid" type="submit">Send request</button></div>
+    <p class="small">Your details go only to Studio LEAF. We reply within a day.</p>
+  </form>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">Other plots</h2>
+  <ul class="others" style="margin-top:12px">@@OTHERS@@</ul>
+</div></section>
+
+<footer><div class="wrap">Studio LEAF Realty, Assagao, Goa. Plot details and prices as quoted by owners, subject to change and verification. Sketches are indicative only and need verification with the competent authorities before purchase or development.</div></footer>
+</body>
+</html>
