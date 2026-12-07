@@ -256,7 +256,8 @@ def build_index(PL):
     sanad = sum(1 for p in PL if any(a.lower() == 'sanad' and c in ('ok',) for a, c, _ in p['st']))
     out = (t.replace('/*@@PL@@*/[]', json.dumps(js, ensure_ascii=False).replace('</', '<\\/'))
             .replace('@@NW@@', word(n)).replace('@@NWC@@', word(n).capitalize())
-            .replace('@@SANAD@@', word(sanad).capitalize()))
+            .replace('@@SANAD@@', word(sanad).capitalize())
+            .replace('@@LEAFART@@', (ROOT / 'src' / 'leafart.svg.html').read_text(encoding='utf-8')))
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 

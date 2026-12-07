@@ -35,6 +35,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Jost,sys
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--paper)}
+.leafhero{position:relative;background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
+.leafart{display:block;width:100%;height:clamp(300px,46vw,640px)}
+.la-outline{fill:none;stroke:#4C9150;stroke-width:2.6;stroke-linejoin:round}
+.la-veins path{fill:none;stroke:#62A35C;stroke-width:1.9;stroke-linecap:round}
+.leafhero.on .la-streets{animation:lafade 1.8s ease-out 4.4s both}
+.leafhero.on .la-outline{stroke-dasharray:1;animation:laline 1.6s ease-in-out .2s both}
+.leafhero.on .la-veins path{stroke-dasharray:var(--L) var(--L);animation:lagrow .16s linear var(--t) both}
+@keyframes lafade{from{opacity:0}}
+@keyframes laline{from{stroke-dashoffset:1;opacity:.15}to{stroke-dashoffset:0;opacity:1}}
+@keyframes lagrow{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}
+.lh-text{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(25vw,340px)}
+.lh-eye{margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-d);font-weight:400}
+.lh-big{margin:0;font:400 clamp(30px,3.6vw,54px)/1.02 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.lh-sub{margin:14px 0 0;font-size:15px;color:var(--soft);max-width:30ch}
+.leafhero.on .lh-text{animation:lafade 1.2s ease-out .4s both}
+@media(max-width:760px){.la-veins path{stroke-width:4}.la-outline{stroke-width:5}.leafart{height:78vw}.lh-text{position:static;transform:none;max-width:none;padding:18px max(5vw,16px) 22px}}
+
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(40px,6vw,64px)}
 h2{font-size:clamp(32px,4vw,46px);margin-bottom:12px}
@@ -199,6 +216,15 @@ footer{background:var(--ink);color:#BEB8AA;padding:22px max(5vw,16px);font-size:
   </a>
   <nav aria-label="Sections"><a href="#lay">The south</a><a href="#plots">Plots</a><a href="#value">Value</a><a href="#prices">Prices</a><a href="#compare">Compare</a><a href="#visit">Visit day</a><a href="#before">Before you buy</a><a href="#contact">Contact</a></nav>
 </header>
+
+<section class="leafhero" aria-label="Studio LEAF Realty">
+  @@LEAFART@@
+  <div class="lh-text">
+    <p class="lh-eye">Studio LEAF Realty</p>
+    <p class="lh-big">Land, read<br>like a leaf.</p>
+    <p class="lh-sub">Every plot here is checked by an architect for title, zone, access and what you can build.</p>
+  </div>
+</section>
 
 <section class="band" id="top"><div class="wrap hero">
   <div>
@@ -601,6 +627,10 @@ render();
  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
  box.addEventListener('click',e=>{if(moved>4&&e.target.closest('a')){e.preventDefault();e.stopPropagation()}moved=0},true);
 }
+</script>
+
+<script>
+{const h=document.querySelector('.leafhero');if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('on')}
 </script>
 </body>
 </html>
