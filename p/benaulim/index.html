@@ -60,8 +60,9 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--paper);outline
 .map{position:relative;aspect-ratio:600/640;width:100%;--sea:#E3E0D6;--paper:#F2EEE5;border:1px solid var(--line)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map text{font-family:Jost,Arial,sans-serif;fill:var(--ink)}
-.halo text,text.halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
-.lbl{paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.halo text,text.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.lbl{paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.map .price{fill:#55524a}
 .pin a:hover circle.dot,.pin a:focus circle.dot{r:13}
 .pin circle.dot{transition:r .15s}
 .layhead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}

@@ -60,8 +60,9 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--paper);outline
 .map{position:relative;aspect-ratio:600/640;width:100%;--sea:#E3E0D6;--paper:#F2EEE5;border:1px solid var(--line)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map text{font-family:Jost,Arial,sans-serif;fill:var(--ink)}
-.halo text,text.halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
-.lbl{paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.halo text,text.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.lbl{paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.map .price{fill:#55524a}
 .pin a:hover circle.dot,.pin a:focus circle.dot{r:13}
 .pin circle.dot{transition:r .15s}
 .layhead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
@@ -203,7 +204,7 @@ footer{background:var(--ink);color:#BEB8AA;padding:22px max(5vw,16px);font-size:
   <div class="map" role="img" aria-label="Sketch map of Salcete, South Goa, with @@NW@@ plots marked: Velsao and Utorda in the north; Sernabatim, Benaulim, Seraulim and the Colva side of Margao in the middle; Carmona to the south; and three plots inland around Chandor, east of Margao.">
     <svg viewBox="0 0 600 640">
       <defs>
-        <pattern id="waves" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 6q5.5-4 11 0t11 0" fill="none" stroke="#8d897d" stroke-width=".7"/></pattern>
+        <pattern id="waves" width="30" height="16" patternUnits="userSpaceOnUse"><path d="M0 9q7.5-4 15 0t15 0" fill="none" stroke="#8d897d" stroke-width=".6" opacity=".38"/></pattern>
         <pattern id="paddy" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 7l2-3 2 3" fill="none" stroke="var(--sage)" stroke-width=".8" opacity=".7"/></pattern>
       </defs>
       <rect width="600" height="640" fill="var(--paper)"/>
@@ -241,13 +242,13 @@ footer{background:var(--ink);color:#BEB8AA;padding:22px max(5vw,16px);font-size:
         <circle cx="300" cy="153" r="3" fill="var(--soft)"/><text x="292" y="168" fill="var(--soft)" font-size="12" text-anchor="end">Verna</text>
         <circle cx="388" cy="220" r="3" fill="var(--soft)"/><text x="396" y="224" fill="var(--soft)">Loutolim</text>
         <circle cx="430" cy="300" r="3" fill="var(--soft)"/><text x="438" y="296" fill="var(--soft)">Curtorim</text>
-        <circle cx="268" cy="333" r="3" fill="var(--soft)"/><text x="274" y="327" fill="var(--soft)" font-size="12">Colva</text>
+        <circle cx="268" cy="333" r="3" fill="var(--soft)"/><text x="273" y="322" fill="var(--soft)" font-size="12">Colva</text>
         <circle cx="305" cy="575" r="3" fill="var(--soft)"/><text x="316" y="579" fill="var(--soft)">Cavelossim</text>
         <text x="492" y="470" font-size="12" fill="var(--sage-d)">paddy and villages</text>
         <text x="330" y="505" font-size="12" fill="var(--sage-d)" transform="rotate(78 330 505)">beach belt</text>
       </g>
       <g font-family="Cormorant Garamond,Georgia,serif" font-style="italic" fill="var(--soft)">
-        <text x="60" y="520" font-size="20">Arabian Sea</text>
+        <text x="36" y="474" font-size="20">Arabian Sea</text>
         <text x="430" y="50" font-size="15">Zuari river</text>
         <text x="96" y="134" font-size="13" text-anchor="end">Bogmalo</text>
         <text x="286" y="612" font-size="13" text-anchor="end">Varca and Mobor beaches</text>
@@ -481,9 +482,9 @@ function list(){
  document.getElementById('facts').innerHTML=[[PL.length,`plots, ${IN(Math.min(...a))} to ${IN(Math.max(...a))} m²`],[`₹${Math.min(...r)/1000}k–${Math.max(...r)/1000}k`,'land rate per m²'],['3','kinds of place: coast, beach village, inland']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');}
 /* map pins */
 {let h='';
- PL.filter(p=>p.lx).forEach(p=>{h+=`<a href="#${p.id}"><path d="M${p.mx-11} ${p.my}L${p.lx+4} ${p.ly-5}" stroke="var(--ink)" stroke-width=".8" fill="none"/><text class="lbl" x="${p.lx}" y="${p.ly-4}" text-anchor="end" font-size="14" font-weight="500">${p.name}</text><text class="lbl" x="${p.lx}" y="${p.ly+12}" text-anchor="end" font-size="12" style="fill:var(--soft)">${cr(p.cost)}, ${IN(p.area)} m²</text></a>`});
+ PL.filter(p=>p.lx).forEach(p=>{const ax=p.lx+5,ay=p.ly-5,ex=p.lx+20,dx=ex-p.mx,dy=ay-p.my,d=Math.hypot(dx,dy)||1,px=p.mx+dx/d*11,py=p.my+dy/d*11;h+=`<a href="#${p.id}"><path d="M${ax} ${ay}H${ex}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="var(--ink)" stroke-width=".9" fill="none"/><circle cx="${ax}" cy="${ay}" r="1.6" fill="var(--ink)"/><text class="lbl" x="${p.lx}" y="${p.ly-4}" text-anchor="end" font-size="14" font-weight="500">${p.name}</text><text class="lbl price" x="${p.lx}" y="${p.ly+12}" text-anchor="end" font-size="12">${cr(p.cost)}, ${IN(p.area)} m²</text></a>`});
  const ch=PL.filter(p=>!p.lx).sort((a,b)=>a.n-b.n);
- h+=`<a href="#chandor-1000"><path d="M470 366L452 392" stroke="var(--ink)" stroke-width=".8" fill="none"/><text class="halo" x="392" y="406" font-size="14" font-weight="500">Chandor area</text>`+ch.map((p,i)=>`<text class="halo" x="392" y="${422+i*15}" font-size="12" style="fill:var(--soft)">${p.n}: ${cr(p.cost)}, ${IN(p.area)} m²</text>`).join('')+'</a>';
+ h+=`<a href="#chandor-1000"><path d="M470 366L452 392" stroke="var(--ink)" stroke-width=".8" fill="none"/><text class="halo" x="392" y="406" font-size="14" font-weight="500">Chandor area</text>`+ch.map((p,i)=>`<text class="halo price" x="392" y="${422+i*15}" font-size="12">${p.n}: ${cr(p.cost)}, ${IN(p.area)} m²</text>`).join('')+'</a>';
  h+=PL.map((p,i)=>`<g class="pin" style="animation-delay:${.15+i*.1}s"><a href="#${p.id}" aria-label="Plot ${p.n}, ${esc(p.name)}, ${cr(p.cost)}"><circle class="dot" cx="${p.mx}" cy="${p.my}" r="10" fill="var(--sage)" stroke="var(--ink)" stroke-width="1"/><text x="${p.mx}" y="${p.my+4}" text-anchor="middle" font-size="11" font-weight="500" style="fill:#1A1A18">${p.n}</text></a></g>`).join('');
  document.getElementById('pins').innerHTML=h;}
 /* strips */
