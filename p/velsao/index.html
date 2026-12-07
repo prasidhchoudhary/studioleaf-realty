@@ -35,12 +35,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Manrope,
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--paper)}
-.zn-north{fill:#9DBFCF;opacity:.6}.zn-beach{fill:#9FC08E;opacity:.55}.zn-inland{fill:#E4C27A;opacity:.5}
+.zn-north{fill:#D9E6EA}.zn-beach{fill:#E2ECD7}.zn-inland{fill:#F1E8D3}.zh-north{fill:url(#h-north)}.zh-beach{fill:url(#h-beach)}.zh-inland{fill:url(#h-inland)}
 .secmark text{font:600 10px Manrope,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 .maplegend text{font:500 10.5px Manrope,system-ui,sans-serif;fill:var(--ink)}
 .znl{font:600 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;fill:#4f5e49;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 .sw{display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:.02em;border:1px solid rgba(26,26,24,.45)}
-.sw-north{background:#C4D9E2}.sw-beach{background:#C5D9BB}.sw-inland{background:#F0DDB2}
+.sw-north{background:#D9E6EA repeating-linear-gradient(135deg,transparent 0 3px,#7F9EA8 3px 4px)}.sw-beach{background:#E2ECD7 radial-gradient(#6F8F60 .9px,transparent 1.2px) 0 0/4px 4px}.sw-inland{background:#F1E8D3 repeating-linear-gradient(0deg,transparent 0 3px,#B59A62 3px 4px)}
 .leafhero{position:relative;background:var(--linen);border-bottom:1px solid var(--line);overflow:hidden}
 .leafart{display:block;width:100%;height:clamp(300px,46vw,640px)}
 .la-outline path{fill:none;stroke:#3F7F47;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
@@ -77,12 +77,12 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:16p
 nav{display:flex;gap:2px;flex-wrap:wrap}
 nav a{color:var(--soft);text-decoration:none;font-size:14.5px;padding:10px 10px;border-radius:999px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
 .facts div{font-size:13.5px;color:var(--soft)}
 .facts b{display:block;font:400 30px/1.1 Fraunces,Georgia,serif;color:var(--ink);white-space:nowrap}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.map{position:relative;aspect-ratio:600/640;width:100%;--sea:#E2DED4;--paper:#FFFFFF;border:1px solid var(--line)}
+.map{position:relative;aspect-ratio:600/640;width:100%;--sea:#E8ECEA;--paper:#FFFFFF;border:1px solid var(--line)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map{overflow:hidden;touch-action:pan-y}.map.zoomed{touch-action:none;cursor:grab}.map.dragging{cursor:grabbing}
 .zoomui{position:absolute;top:10px;right:10px;z-index:2;display:flex;flex-direction:column;gap:6px}
@@ -138,6 +138,13 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 .card{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--sage);padding:20px;display:flex;flex-direction:column}
 .card{scroll-margin-top:90px}.card:target{animation:flash 2.2s ease-out}@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--sage)}100%{box-shadow:0 0 0 0 transparent}}
 .maphint{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+.map{border:1px solid var(--ink);border-bottom:0}
+.mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid var(--ink);padding:10px 14px;background:#fff;font-size:13px}
+.mkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.mkey li{display:flex;align-items:center;gap:7px}.mkey .sw{width:16px;height:12px;margin:0}
+.mscale{display:flex;align-items:center;gap:6px;color:var(--soft)}
+.maphint{text-align:left}
+
 .map a:hover text,.map a:focus text{text-decoration:underline}
 .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .num{font:italic 400 18px Fraunces,Georgia,serif;color:var(--sage-d)}
