@@ -253,14 +253,14 @@ PAGES = {
     'home': {
         'path': 'index.html',
         'sections': ['leafhero', 'top', 'about', 'plots', 'contact'],
-        'nav': [('#plots', 'Plots'), ('#architect', 'The architect'), ('/buying/', 'Buying in Goa'), ('#contact', 'Contact')],
+        'nav': [('#plots', 'Plots'), ('#architect', 'The architect'), ('/buying/', 'Buying in Goa'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
         'title': 'South Goa Plots',
         'url': '/',
     },
     'buying': {
         'path': 'buying/index.html',
         'sections': ['symbols', 'bhead', 'lay', 'value', 'prices', 'compare', 'visit', 'before', 'contact'],
-        'nav': [('/#plots', 'All plots'), ('#lay', 'The south'), ('#prices', 'Prices'), ('#before', 'Before you buy'), ('#contact', 'Contact')],
+        'nav': [('/#plots', 'All plots'), ('#lay', 'The south'), ('#prices', 'Prices'), ('#before', 'Before you buy'), ('#contact', 'Contact'), ('https://www.studioleaf.co.in', 'Architecture ↗')],
         'title': 'Buying land in South Goa | Studio LEAF Realty',
         'url': '/buying/',
     },
@@ -280,7 +280,7 @@ def build_index(PL):
         keep = set(pg['sections'])
         out = re.sub(r'<!--S:(\w+)-->([\s\S]*?)<!--/S-->',
                      lambda m: m.group(2) if m.group(1) in keep else '', base)
-        nav = '<nav aria-label="Sections">' + ''.join(f'<a href="{h}">{html.escape(l)}</a>' for h, l in pg['nav']) + '</nav>'
+        nav = '<nav aria-label="Sections">' + ''.join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + f'>{html.escape(l)}</a>' for h, l in pg['nav']) + '</nav>'
         out = out.replace('@@NAV@@', nav)
         out = out.replace('<title>South Goa Plots</title>', f'<title>{html.escape(pg["title"])}</title>')
         out = out.replace('<meta property="og:url" content="https://realty.studioleaf.co.in/">',
