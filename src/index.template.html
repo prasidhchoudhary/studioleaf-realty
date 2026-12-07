@@ -170,9 +170,14 @@ select:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 .gm-frame:has(.zoomed) .gm-title,.gm-frame:has(.zoomed) .gm-intro{opacity:0;pointer-events:none}
 .gm-title,.gm-intro{transition:opacity .3s}
 .leafhero.on .gm-title{animation:lafade 1.2s ease-out .4s both}
+@media(max-width:1180px){
+ .gm-title,.gm-intro{position:static;max-width:none;border:0;background:none;padding:18px max(5vw,16px) 6px}
+ .gm-frame{display:flex;flex-direction:column}.gm-map{order:0}.gm-title{order:1}.gm-intro{order:2}
+ .gm-intro .cta-row{margin-bottom:12px}
+}
+@media(min-width:901px) and (max-width:1180px){.gm-title,.gm-intro{max-width:760px}}
 @media(max-width:900px){
  .gm-map.map{aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:460px;max-height:920px}
- .gm-title,.gm-intro{position:static;max-width:none;border:0;background:none;padding:18px max(5vw,16px) 6px}
  .gm-leaf{--m:1.7}
  .gm-sea{display:none}
 }
