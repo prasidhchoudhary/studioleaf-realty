@@ -18,10 +18,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow
-      - run: python3 build.py
-      - run: |
+      - name: Build and save the pages
+        # If someone pushes to main while this runs, the save is refused.
+        # Then start again from the newest main, rebuild and try once more.
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add index.html p buying
-          git diff --cached --quiet || git commit -m "Rebuild pages from plots.csv"
-          git push
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            python3 build.py
+            git add index.html p buying
+            if git diff --cached --quiet; then
+              echo "Pages already up to date"
+              exit 0
+            fi
+            git commit -m "Rebuild pages from plots.csv"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved while building (attempt $attempt), retrying"
+            sleep $((attempt * 10))
+          done
+          echo "Could not save the rebuilt pages after 3 attempts"
+          exit 1
